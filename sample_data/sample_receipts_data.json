@@ -1,0 +1,214 @@
+{
+  "receipts": [
+    {
+      "filename": "receipt_001_electricity.pdf",
+      "file_type": "pdf",
+      "ocr_text": "חברת החשמל בע\"מ\nחשבון חשמל - ספטמבר 2024\nמספר חשבון: 12345678\nתאריך: 01/09/2024\n\nצריכה חודשית: 780 קוט\"ש\nתעריפה: 0.5775 ₪/קוט\"ש\n\nסה\"כ לתשלום: 450.50 ₪\n\nתשלום עד: 15/09/2024\nאמצעי תשלום: הוראת קבע\n\nשאלות? 103*",
+      "expected_extraction": {
+        "vendor": "חברת החשמל",
+        "amount": 450.50,
+        "currency": "ILS",
+        "date": "01/09/2024",
+        "description": "חשבון חשמל ספטמבר 2024",
+        "document_type": "invoice",
+        "confidence": 95
+      }
+    },
+    {
+      "filename": "receipt_002_microsoft.pdf",
+      "file_type": "pdf",
+      "ocr_text": "Microsoft Israel Ltd.\nInvoice #MS-2024-09-4567\n\nDate: 02/09/2024\nCustomer ID: IL-12345\n\nProduct: Microsoft 365 Business Premium\nLicense Count: 5\nPrice per license: $250.00\n\nSubtotal: $1,250.00\nVAT (17%): Included\n\nTotal Amount: ₪1,250.00\n\nPayment Method: Credit Card\nThank you for your business!",
+      "expected_extraction": {
+        "vendor": "Microsoft Israel",
+        "amount": 1250.00,
+        "currency": "ILS",
+        "date": "02/09/2024",
+        "description": "Microsoft 365 Business Premium - 5 licenses",
+        "document_type": "invoice",
+        "confidence": 98
+      }
+    },
+    {
+      "filename": "receipt_003_supermarket.jpg",
+      "file_type": "image",
+      "ocr_text": "סופר יוחננוף\nסניף תל אביב - דיזנגוף 123\n\nתאריך: 01/09/2024\nשעה: 14:32\nקופה: 5\n\nפרטי קניה:\nלחם מחיטה מלאה     12.90 ₪\nחלב 3% ליטר         6.50 ₪\nגבינה צהובה 200 גרם  18.90 ₪\nעגבניות קילו        9.90 ₪\nמלפפונים - קילו     7.90 ₪\nתפוחי אדמה 2 ק\"ג   15.80 ₪\nעוף שלם - קילו      28.90 ₪\nאורז 1 ק\"ג         11.50 ₪\nשמן זית - 1 ליטר    34.90 ₪\nקפה נמס - 200 גרם   45.90 ₪\nסוכר 1 ק\"ג         8.90 ₪\nביצים - 12 יח'      16.90 ₪\nיוגורט x6           22.90 ₪\nפסטה 500 גרם        8.90 ₪\nרוטב עגבניות        12.90 ₪\nמים מינרלים x6      18.20 ₪\n\nסה\"כ לפני הנחה:     292.70 ₪\nהנחת מועדון:        -4.80 ₪\n\nסה\"כ לתשלום:        287.90 ₪\n\nתשלום: אשראי ****1234\nתודה ולהתראות!",
+      "expected_extraction": {
+        "vendor": "סופר יוחננוף",
+        "amount": 287.90,
+        "currency": "ILS",
+        "date": "01/09/2024",
+        "description": "קניית מזון - סופרמרקט",
+        "document_type": "receipt",
+        "confidence": 92
+      }
+    },
+    {
+      "filename": "receipt_004_gas_station.jpg",
+      "file_type": "image",
+      "ocr_text": "תחנת דלק פז\nשדרות רוטשילד 45, תל אביב\n\nתאריך: 02/09/2024\nשעה: 08:15\nאי מס': 3\n\nסוג דלק: בנזין 95 אוקטן\nכמות: 40.25 ליטר\nמחיר ליטר: 7.95 ₪\n\nסכום עסקה: 320.00 ₪\n\nתשלום: כרטיס אשראי\nאישור: 1234567\n\nנקודות מועדון: +32\nיתרת נקודות: 450\n\nתודה שתדלקתם בפז!",
+      "expected_extraction": {
+        "vendor": "תחנת דלק פז",
+        "amount": 320.00,
+        "currency": "ILS",
+        "date": "02/09/2024",
+        "description": "תדלוק בנזין 95 - 40.25 ליטר",
+        "document_type": "receipt",
+        "confidence": 96
+      }
+    },
+    {
+      "filename": "receipt_005_restaurant.jpg",
+      "file_type": "image",
+      "ocr_text": "מסעדת אושי בוקס\nרחוב בן יהודה 89, תל אביב\nטל: 03-5551234\n\nתאריך: 03/09/2024\nשעה: 20:15\nשולחן: 12\nמלצר: דני\n\nפרטי הזמנה:\nסלט ירוק           28.00 ₪\nמרק מיסו           18.00 ₪\nסושי מגש           95.00 ₪\nראמן              42.00 ₪\nקוקה קולה x2       16.00 ₪\n\nסה\"כ:             199.00 ₪\nמע\"מ כלול\n\nתשלום: 165.00 ₪\nהנחת עובד: -34.00 ₪\n\nתודה רבה!",
+      "expected_extraction": {
+        "vendor": "מסעדת אושי בוקס",
+        "amount": 165.00,
+        "currency": "ILS",
+        "date": "03/09/2024",
+        "description": "ארוחת ערב - מסעדה יפנית",
+        "document_type": "receipt",
+        "confidence": 88
+      }
+    },
+    {
+      "filename": "receipt_006_telecom.pdf",
+      "file_type": "pdf",
+      "ocr_text": "פלאפון תקשורת בע\"מ\nחשבונית חודשית - ספטמבר 2024\n\nמספר מנוי: 050-1234567\nתאריך הנפקה: 06/09/2024\n\nפירוט חיובים:\nמנוי חודשי בסיסי:    89.90 ₪\nשיחות יוצאות:       15.30 ₪\nאינטרנט סלולרי:     25.00 ₪\nשיחות לחו\"ל:        19.70 ₪\n\nסה\"כ לפני הנחות:    149.90 ₪\nהנחת לקוח ותיק:      0.00 ₪\n\nסה\"כ לתשלום:        149.90 ₪\n\nתאריך חיוב: 15/09/2024\nאמצעי תשלום: הוראת קבע\n\nשירות לקוחות: *9090",
+      "expected_extraction": {
+        "vendor": "פלאפון",
+        "amount": 149.90,
+        "currency": "ILS",
+        "date": "06/09/2024",
+        "description": "חשבון טלפון סלולרי - ספטמבר 2024",
+        "document_type": "invoice",
+        "confidence": 94
+      }
+    },
+    {
+      "filename": "receipt_007_insurance.pdf",
+      "file_type": "pdf",
+      "ocr_text": "הכשרת הישוב - חברה לביטוח בע\"מ\nחשבונית מס / קבלה\n\nמס' פוליסה: 123456789\nתאריך: 07/09/2024\n\nשם מבוטח: דוגמא ישראלי\nכתובת: רחוב הרצל 15, תל אביב\n\nפרטי הביטוח:\nביטוח דירה - כיסוי מקיף\nתקופת ביטוח: 01/09/2024 - 31/08/2025\n\nפרמיה שנתית:      3,560.00 ₪\nתשלום חודשי (1/4): 890.00 ₪\n\nסה\"כ לתשלום:       890.00 ₪\n\nאמצעי תשלום: כרטיס אשראי\nתאריך חיוב: 07/09/2024\n\nע.מ. 51-234567-8",
+      "expected_extraction": {
+        "vendor": "הכשרת הישוב ביטוח",
+        "amount": 890.00,
+        "currency": "ILS",
+        "date": "07/09/2024",
+        "description": "ביטוח דירה - תשלום רבעוני",
+        "document_type": "invoice",
+        "confidence": 97
+      }
+    },
+    {
+      "filename": "receipt_008_amazon.pdf",
+      "file_type": "pdf",
+      "ocr_text": "Amazon.com Order Receipt\n\nOrder #: 123-4567890-1234567\nOrder Date: September 8, 2024\n\nShip To:\nJohn Doe\nHerzl St 20\nTel Aviv, 6801234\nIsrael\n\nItems Ordered:\n1x Logitech MX Master 3 Mouse - $99.99\n1x USB-C Hub 7-in-1 - $45.50\n\nSubtotal: $145.49\nShipping: $12.00\nImport Fees Deposit: $35.01\nTax: $0.00\n\nOrder Total: $192.50\n\nPayment Method: Visa ****1234\nBilling Address: Same as shipping\n\nEstimated Delivery: Sep 18-22, 2024\n\nConverted to ILS: ₪287.50\n(Rate: 1 USD = 3.75 ILS)",
+      "expected_extraction": {
+        "vendor": "Amazon",
+        "amount": 287.50,
+        "currency": "ILS",
+        "date": "08/09/2024",
+        "description": "רכישה מקוונת - עכבר ורכזת USB",
+        "document_type": "receipt",
+        "confidence": 91
+      }
+    },
+    {
+      "filename": "receipt_009_ikea.jpg",
+      "file_type": "image",
+      "ocr_text": "IKEA ראשון לציון\nשעות פתיחה: א'-ה' 10:00-22:00\n\nתאריך: 15/09/2024\nשעה: 16:45\nקופה: 12\nקבלה: 789456123\n\nפריטים:\nכיסא משרדי MARKUS     599.00 ₪\nמנורת שולחן TERTIAL   89.00 ₪\nסט כלי מיטה           129.00 ₪\nמדף קיר LACK           39.00 ₪\n\nסה\"כ:                 856.00 ₪\n\nתשלום: כרטיס אשראי\nכרטיס: ****5678\nאישור: 789123\n\nעמלת FAMILY: 0.00 ₪\n\nתודה על הקנייה!\nwww.ikea.co.il",
+      "expected_extraction": {
+        "vendor": "איקאה ראשון לציון",
+        "amount": 856.00,
+        "currency": "ILS",
+        "date": "15/09/2024",
+        "description": "ריהוט ואביזרי בית",
+        "document_type": "receipt",
+        "confidence": 93
+      }
+    },
+    {
+      "filename": "receipt_010_taxi.jpg",
+      "file_type": "image",
+      "ocr_text": "Gett Taxi Receipt\nTrip ID: GT-20240918-789456\n\nDate: September 18, 2024\nTime: 14:23\n\nPickup: Dizengoff Center\n        Tel Aviv\n\nDropoff: Ben Gurion Airport\n         Terminal 3\n\nDriver: Moshe Cohen\nVehicle: Toyota Corolla\nLicense: 12-345-67\n\nDistance: 18.5 km\nDuration: 32 minutes\n\nBase Fare:     ₪12.00\nDistance Fee:  ₪45.00\nTime Fee:      ₪16.00\nService Fee:    ₪5.00\n\nTotal: ₪78.00\n\nPayment: Credit Card ****1234\nTip: ₪0.00\n\nThank you for riding with Gett!",
+      "expected_extraction": {
+        "vendor": "גט טקסי",
+        "amount": 78.00,
+        "currency": "ILS",
+        "date": "18/09/2024",
+        "description": "נסיעת מונית - דיזנגוף לנתב\"ג",
+        "document_type": "receipt",
+        "confidence": 89
+      }
+    },
+    {
+      "filename": "receipt_011_pharmacy.jpg",
+      "file_type": "image",
+      "ocr_text": "מכבי פארם\nרחוב אלנבי 56, תל אביב\nטל: 03-5556789\n\nתאריך: 07/10/2024\nשעה: 11:30\n\nמספר חבר מכבי: 123456789\n\nרכישות:\nאקמול 500 מג x20        18.90 ₪\nויטמין D 1000          45.00 ₪\nאומגה 3 - 60 כמוסות    67.00 ₪\nמשחת שיניים קולגייט     15.80 ₪\nסבון נוזלי             10.00 ₪\n\nסה\"כ:                  156.70 ₪\nהשתתפות עצמית:         156.70 ₪\nהשתתפות קופה:            0.00 ₪\n\nתשלום: אשראי\n\nבריאות טובה!",
+      "expected_extraction": {
+        "vendor": "מכבי פארם",
+        "amount": 156.70,
+        "currency": "ILS",
+        "date": "07/10/2024",
+        "description": "תרופות ותוספי תזונה",
+        "document_type": "receipt",
+        "confidence": 90
+      }
+    },
+    {
+      "filename": "receipt_012_netflix.pdf",
+      "file_type": "pdf",
+      "ocr_text": "Netflix Subscription Receipt\n\nBilling Date: September 6, 2024\nNext Billing: October 6, 2024\n\nPlan: Premium (4K + 4 Screens)\nMonthly Price: $13.99 USD\n\nPayment Method: Visa ending in 1234\n\nBilling Address:\nJohn Doe\nTel Aviv, Israel\n\nTransaction ID: NF-2024-09-123456\n\nAmount Charged: $13.99 USD\nConverted: ₪54.90 ILS\n(Exchange rate: 1 USD = 3.93 ILS)\n\nQuestions? Visit help.netflix.com",
+      "expected_extraction": {
+        "vendor": "נטפליקס",
+        "amount": 54.90,
+        "currency": "ILS",
+        "date": "06/09/2024",
+        "description": "מנוי נטפליקס פרימיום - חודשי",
+        "document_type": "receipt",
+        "confidence": 95
+      }
+    },
+    {
+      "filename": "receipt_013_cafe.jpg",
+      "file_type": "image",
+      "ocr_text": "קפה ארומה\nסניף דיזנגוף סנטר\nרחוב דיזנגוף 50, ת\"א\n\nתאריך: 08/09/2024\nשעה: 09:45\nמספר הזמנה: 156\n\nהזמנה:\nקפה הפוך גדול        14.00 ₪\nקרואסון חמאה         12.00 ₪\nמיץ תפוזים טרי      12.00 ₪\n\nסה\"כ:               38.00 ₪\nמע\"מ כלול\n\nתשלום: מזומן\nשלום חזר: 2.00 ₪\n\nתודה ויום נעים!",
+      "expected_extraction": {
+        "vendor": "קפה ארומה",
+        "amount": 38.00,
+        "currency": "ILS",
+        "date": "08/09/2024",
+        "description": "ארוחת בוקר - בית קפה",
+        "document_type": "receipt",
+        "confidence": 87
+      }
+    },
+    {
+      "filename": "receipt_014_fitness.pdf",
+      "file_type": "pdf",
+      "ocr_text": "סטודיו לייף פיטנס\nמועדון כושר ובריאות\n\nמספר חבר: FL-123456\nשם: דוגמא ישראלי\n\nתאריך חיוב: 10/09/2024\n\nסוג מנוי: חודשי ללא הגבלה\nתקופה: 10/09/2024 - 09/10/2024\n\nמחיר מנוי:          299.00 ₪\nשיעורי יוגה +2:      0.00 ₪\n\nסה\"כ לתשלום:        299.00 ₪\n\nאמצעי תשלום: הוראת קבע\nחשבון בנק: בנק לאומי\n\nפרטי התחדשות:\nהמנוי מתחדש אוטומטית ב-10 לכל חודש\n\nשאלות? 03-1234567\nwww.lifefitness.co.il",
+      "expected_extraction": {
+        "vendor": "סטודיו לייף פיטנס",
+        "amount": 299.00,
+        "currency": "ILS",
+        "date": "10/09/2024",
+        "description": "מנוי חודשי מועדון כושר",
+        "document_type": "invoice",
+        "confidence": 96
+      }
+    },
+    {
+      "filename": "receipt_015_parking.jpg",
+      "file_type": "image",
+      "ocr_text": "חניון עזריאלי\nמגדלי עזריאלי, תל אביב\n\nתאריך: 20/09/2024\nכניסה: 14:30\nיציאה: 17:15\n\nזמן חניה: 2 שעות 45 דקות\n\nתעריף: ₪10/שעה\n\nסכום לתשלום: ₪25.00\n\nרכב: 12-345-67\nכרטיס: P-789456\n\nתשלום: כרטיס אשראי ****1234\nאישור: 456789\n\nתודה ונסיעה בטוחה!",
+      "expected_extraction": {
+        "vendor": "חניון עזריאלי",
+        "amount": 25.00,
+        "currency": "ILS",
+        "date": "20/09/2024",
+        "description": "חניה - 2 שעות 45 דקות",
+        "document_type": "receipt",
+        "confidence": 85
+      }
+    }
+  ]
+}

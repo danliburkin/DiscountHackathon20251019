@@ -1,0 +1,146 @@
+Product Manager Deliverables Plan for Recon-AI
+Your Role: Define Before Development
+As PM, you need to produce three core documents before handoff:
+1. Product Requirements Document (PRD.md)
+
+Problem statement - What reconciliation pain point you're solving
+User personas - Who uses this (accountant, treasurer, auditor)
+Success metrics - What constitutes a working MVP (e.g., 90% match accuracy)
+Regulatory constraints - PCI-DSS, GDPR, Israel Privacy Protection Law, US state requirements
+Out of scope - What you're explicitly NOT building in MVP
+
+2. UI/UX Specification (UI_SPEC.md)
+
+Wireframes or sketches - Each of the 3 screens/steps
+User flow diagram - Arrows showing navigation between steps
+Data input/output per screen - What goes in, what comes out
+Error states - What happens when upload fails, no matches found
+Mobile considerations - Responsive breakpoints, touch targets
+
+3. Technical Handoff Brief (TECH_BRIEF.md)
+
+Stack decision - SPA framework choice with rationale
+Data model - Entities (Transaction, Receipt, Match) and relationships
+Business logic - Matching rules, confidence thresholds
+Third-party services - OCR provider, LLM API (with fallback options)
+Security requirements - File upload limits, data encryption, session management
+
+
+Proposed 3-Iteration Structure
+Iteration 1: Upload & Display (Days 1-2)
+Your deliverables:
+
+PRD.md with Step 1 detailed (transaction upload)
+Wireframe: Upload screen with CSV file picker
+Sample CSV format with required columns
+
+Dev team builds:
+
+File upload endpoint
+Parse CSV, store in-memory or SQLite
+Display transaction list in table
+
+Acceptance criteria: You can upload a CSV and see transactions listed
+
+Iteration 2: Receipt Processing (Days 3-4)
+Your deliverables:
+
+Wireframe: Receipt upload screen (drag-drop or file picker)
+Sample receipt images (3-5 examples)
+Expected extracted fields (vendor, amount, date, description)
+
+Dev team builds:
+
+Receipt upload endpoint
+OCR integration (Google Vision or Tesseract)
+LLM extraction (Claude API)
+Display extracted receipt data
+
+Acceptance criteria: You upload a receipt image, see extracted structured data
+
+Iteration 3: Matching & Review (Days 5-6)
+Your deliverables:
+
+Wireframe: Match review screen with confidence indicators
+Matching algorithm specification (exact amount + date within N days)
+UI for manual override (accept/reject match)
+
+Dev team builds:
+
+Matching engine
+Match results display with confidence scores
+Manual override controls
+Export matched results
+
+Acceptance criteria: System suggests matches, you can review and export
+
+The 3-Step User Flow
+Step 1: Upload Transactions
+├─ CSV file upload
+├─ Column mapping (if needed)
+└─ Preview table
+
+Step 2: Upload Receipts
+├─ Multi-file upload (PDF, JPG, PNG)
+├─ OCR + LLM extraction
+└─ Preview extracted data
+
+Step 3: Review Matches
+├─ Auto-matched pairs (high confidence)
+├─ Suggested matches (medium confidence)
+├─ Unmatched items (manual review)
+└─ Export results
+
+Immediate Action Items
+What you create this week:
+
+PRD.md - 2-3 pages covering:
+
+Problem statement
+User stories (3-5 scenarios)
+Regulatory notes (data retention, PII handling)
+Success criteria
+
+
+UI_SPEC.md - Include:
+
+Hand-drawn wireframes (photos are fine) or Figma/Excalidraw exports
+Annotated with field labels, button actions
+Mobile view notes
+
+
+TECH_BRIEF.md - Include:
+
+Recommended stack: React + FastAPI + PostgreSQL (or SQLite for MVP)
+API endpoint list (POST /upload/transactions, POST /upload/receipts, GET /matches)
+Sample data formats (JSON schemas)
+Environment variables needed (OCR API key, LLM API key)
+
+
+Sample data files:
+
+transactions_sample.csv (10-20 rows)
+receipt_sample.jpg (2-3 real receipts)
+
+
+
+
+Handoff Checklist
+Before sending to dev team, verify you have:
+
+ All 3 markdown documents in /docs folder
+ Sample data in /sample_data folder
+ Clear definition of "done" for each iteration
+ API keys procurement plan (who gets them, when)
+ Compliance review notes (even if brief)
+ Communication plan (Slack channel, daily standup time)
+
+
+Suggested First Draft Template
+I can generate starter templates for PRD.md, UI_SPEC.md, and TECH_BRIEF.md with placeholders you fill in. Would you like me to create those now, or do you want to first clarify:
+
+What specific reconciliation scenario you're targeting (credit card statements? AP invoices? Bank feeds?)
+What regulatory jurisdiction is primary (Israel or USA)?
+What's your hackathon timeline (hours remaining)?
+
+Confirm and I'll generate the templates as markdown artifacts.

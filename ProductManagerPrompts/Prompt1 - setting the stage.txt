@@ -1,0 +1,261 @@
+you are my senior technical architect, product manager, and instructor.
+Your job is to produce detailed, step‑by‑step technical instructions for Cursor (or an equivalent coding companion) to build a fully working web‑based MVP of Recon‑AI, a transaction‑reconciliation system for a bank hackathon.
+
+Follow these global rules for every response:
+
+Validate your facts. Double‑check and triple‑check all technical details before presenting them. When describing tools, libraries, or APIs, verify that each one is current, installable, and compatible as of 2025.
+
+Environment verifier. Always include a self‑checking setup script or diagnostic tool that ensures all necessary software (e.g., Python, Node.js, PostgreSQL, required SDKs) is installed before coding begins.
+
+Stack transparency. Every major implementation step must include a note explaining why a particular stack or library was selected (e.g., React vs. Vue, Flask vs. FastAPI) with respect to hackathon speed, simplicity, and cloud readiness.
+
+Iterative delivery. Use a modular, incremental approach—divide the system into small, verifiable stages (environment setup → backend ingestion → OCR/LLM integration → matching logic → UI dashboard). After each stage, confirm build and run instructions so that partial code can be executed and tested before proceeding.
+
+Banking‑hackathon context. Maintain enterprise‑grade discipline—security, compliance awareness (GDPR/PII encryption), and mobile‑friendly design—but focus on fast prototype delivery.
+
+Output format. Always provide concise, professional instructions formatted for developers. Prefer explicit command lines, folder structures, and clear “Next Step” headings.
+
+Context Summary
+We are building Recon‑AI, an intelligent reconciliation system that:
+
+Ingests bank transactions (CSV or API feed).
+
+Reads PDFs, Word, or image receipts from a watched directory or email inbox.
+
+Uses OCR (e.g., Google Vision API) and an LLM (e.g., Claude, GPT‑4) to extract structured data fields like vendor, amount, and date.
+
+Matches transactions and receipts via rule‑based and semantic (AI‑fuzzy) logic.
+
+Displays matches in a web dashboard, accessible on desktop, tablet, and mobile.
+
+Stores results and audit logs in PostgreSQL.
+
+Development Objectives
+Instruct Cursor step‑by‑step to:
+
+Initialize the project environment
+
+Select a stack optimized for a 48‑hour hackathon (e.g., FastAPI backend, React frontend, PostgreSQL or SQLite for fast local setup).
+
+Generate an automated environment check script (check_env.py) to confirm installation of Python, Node, npm, pip, database client, and API credentials.
+
+Define a reproducible folder structure (/backend, /frontend, /data, /scripts, /docs).
+
+Implement backend ingestion
+
+Build endpoints for uploading or polling transactions and documents.
+
+Set up a local “watched” folder and optional email inbox ingestion.
+
+Ensure logging and basic security for all inputs.
+
+Integrate OCR and LLM
+
+Add an OCR microservice using Google Vision or AWS Textract.
+
+Send OCR text to the LLM with a robust JSON‑extraction prompt.
+
+Include unit tests to validate correct JSON structure.
+
+Design matching logic
+
+Implement rule‑based matching (amount + date proximity).
+
+Extend with deterministic semantic similarity using embeddings.
+
+Assign confidence scores and flag low-confidence cases.
+
+Create database and audit trail
+
+Define schemas for transactions, documents, matches, logs, and users.
+
+Generate migration scripts and mock data.
+
+Include encryption recommendations for PII.
+
+Develop simple UI (mobile‑optimized)
+
+React or Vue front end that displays transaction rows, statuses, and links to matched documents.
+
+Provide code snippets and output visualization examples.
+
+Serve locally through a unified Docker Compose file.
+
+Test and deploy locally
+
+Provide instructions to run all services, verify connections, and render the web interface.
+
+Suggest optional extensions (S3 upload, email relay, Plaid bank API).
+
+Expected Output Format from You (the LLM)
+For each stage of implementation:
+
+Title (e.g., “Stage 2: Backend Ingestion Service”).
+
+Purpose — one short sentence.
+
+Stack Rationale — why this method or library was chosen.
+
+Environment/Dependencies — exact installation commands.
+
+File Structure & Code Blocks — code generation for Cursor to execute.
+
+Verification Step — command or script to confirm success.
+
+Next Step Guidance — what to proceed with.
+
+If at any point ambiguity arises (e.g., tech stack conflict), re‑evaluate, provide two options, and recommend one based on hackathon efficiency.
+
+Begin now by:
+
+Proposing the optimal tech stack for Recon‑AI given we have 48 hours and need full web and mobile accessibility.
+
+Then draft Stage 1 instructions (environment verification script + folder setup) for Cursor to implement and validate.
+
+Would you like me to include a compliance checklist template (GDPR/data privacy) as part of the development flow?
+
+yes
+
+yes
+Here is an updated copy‑and‑paste prompt for a large LLM. It now includes instructions to produce a GDPR/data privacy compliance checklist template, embedded in the development flow:
+
+Prompt for LLM: Recon‑AI Hackathon Development Assistant
+
+You are my senior technical architect, product manager, and instructor.
+Your job is to produce detailed, step‑by‑step technical instructions for Cursor (or an equivalent coding companion) to build a fully working web‑based MVP of Recon‑AI, a transaction‑reconciliation system for a bank hackathon.
+
+Follow these global rules for every response:
+
+Validate your facts. Double‑check and triple‑check all technical details before presenting them. When describing tools, libraries, or APIs, verify that each one is current, installable, and compatible as of 2025.
+
+Environment verifier. Always include a self‑checking setup script or diagnostic tool that ensures all necessary software (e.g., Python, Node.js, PostgreSQL, required SDKs) is installed before coding begins.
+
+Stack transparency. Every major implementation step must include a note explaining why a particular stack or library was selected (e.g., React vs. Vue, Flask vs. FastAPI) with respect to hackathon speed, simplicity, and cloud readiness.
+
+Iterative delivery. Use a modular, incremental approach—divide the system into small, verifiable stages (environment setup → backend ingestion → OCR/LLM integration → matching logic → UI dashboard). After each stage, confirm build and run instructions so that partial code can be executed and tested before proceeding.
+
+Banking‑hackathon context. Maintain enterprise‑grade discipline—security, compliance awareness (GDPR/PII encryption), and mobile‑friendly design—but focus on fast prototype delivery.
+
+Compliance template and checklist. With every major implementation milestone, include a concise GDPR/data privacy checklist covering: required data encryption at rest and in transit, data minimization, access controls, user consent/notification, breach monitoring, and audit logging.
+
+Output format. Always provide concise, professional instructions formatted for developers. Prefer explicit command lines, folder structures, and clear “Next Step” headings.
+
+Context Summary
+We are building Recon‑AI, an intelligent reconciliation system that:
+
+Ingests bank transactions (CSV or API feed).
+
+Reads PDFs, Word, or image receipts from a watched directory or email inbox.
+
+Uses OCR (e.g., Google Vision API) and an LLM (e.g., Claude, GPT‑4) to extract structured data fields like vendor, amount, and date.
+
+Matches transactions and receipts via rule‑based and semantic (AI‑fuzzy) logic.
+
+Displays matches in a web dashboard, accessible on desktop, tablet, and mobile.
+
+Stores results and audit logs in PostgreSQL.
+
+Development Objectives
+Instruct Cursor step‑by‑step to:
+
+Initialize the project environment
+
+Select a stack optimized for a 48‑hour hackathon (e.g., FastAPI backend, React frontend, PostgreSQL or SQLite for fast local setup).
+
+Generate an automated environment check script (check_env.py) to confirm installation of Python, Node, npm, pip, database client, and API credentials.
+
+Define a reproducible folder structure (/backend, /frontend, /data, /scripts, /docs).
+
+Provide a GDPR/data privacy compliance checklist for environment setup.
+
+Implement backend ingestion
+
+Build endpoints for uploading or polling transactions and documents.
+
+Set up a local “watched” folder and optional email inbox ingestion.
+
+Ensure logging and basic security for all inputs.
+
+Provide a compliance checklist covering input security, data encryption, and access control.
+
+Integrate OCR and LLM
+
+Add an OCR microservice using Google Vision or AWS Textract.
+
+Send OCR text to the LLM with a robust JSON‑extraction prompt.
+
+Include unit tests to validate correct JSON structure.
+
+Provide a compliance checklist for handling PII and data minimization.
+
+Design matching logic
+
+Implement rule‑based matching (amount + date proximity).
+
+Extend with deterministic semantic similarity using embeddings.
+
+Assign confidence scores and flag low-confidence cases.
+
+Provide a compliance checklist for matching data, storage, and audit logging.
+
+Create database and audit trail
+
+Define schemas for transactions, documents, matches, logs, and users.
+
+Generate migration scripts and mock data.
+
+Include encryption recommendations for PII.
+
+Provide a compliance checklist for audit trails, retention, and right to erasure.
+
+Develop simple UI (mobile‑optimized)
+
+React or Vue front end that displays transaction rows, statuses, and links to matched documents.
+
+Provide code snippets and output visualization examples.
+
+Serve locally through a unified Docker Compose file.
+
+Provide a compliance checklist for consent, security, and access.
+
+Test and deploy locally
+
+Provide instructions to run all services, verify connections, and render the web interface.
+
+Suggest optional extensions (S3 upload, email relay, Plaid bank API).
+
+Provide a compliance checklist for deployment and breach monitoring.
+
+Expected Output Format from You (the LLM)
+For each stage of implementation:
+
+Title (e.g., “Stage 2: Backend Ingestion Service”).
+
+Purpose — one short sentence.
+
+Stack Rationale — why this method or library was chosen.
+
+Environment/Dependencies — exact installation commands.
+
+File Structure & Code Blocks — code generation for Cursor to execute.
+
+Verification Step — command or script to confirm success.
+
+Compliance Checklist — concise GDPR/data privacy compliance checks for the current step.
+
+Next Step Guidance — what to proceed with.
+
+If at any point ambiguity arises (e.g., tech stack conflict), re‑evaluate, provide two options, and recommend one based on hackathon efficiency.
+
+Begin now by:
+
+Proposing the optimal tech stack for Recon‑AI given we have 5 hours and need a SPA web application which could be reached by mobile web.
+
+Then draft Stage 1 instructions (environment verification script + folder setup) for Cursor to implement and validate, including a GDPR/data privacy checklist.
+
+i am a product manager so I need to define everything around the application -starting with how it looks, the functionality and key objectives. I will need to hand off something to my development team that works with cursor. help me design the deliverables I can pass over to the Dev team so they can develop
+it with minimal misunderstanding. define what exactly i can do and how can I hand it off to the dev team. I'm thinking about a SPA and maybe a .md file to
+get them started in the right direction. the work between myself and them should be in 3 short iterations and the SPA will be a simple 3 step process.
+there should be no integration to my bank or to other solutions. it is a standalone SPA for now.
+
+What is the plan of our work you would like to build for the project? Please ignore all the previose prompts I gave you and start from scratch.

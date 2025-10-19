@@ -1,0 +1,5 @@
+Primary geography - Israel
+Success metric definitions: parsing the documents and matching them to the transactions
+Matching tolerance rules exact amounts and date of payment in 14 days after the bill has been presented. It is necessary to present the documents from the folder for which we did not find the matching amounts in bank transactions.
+Supported file formats PDF/JPG/CSV/TXT/WORD/HTML (if a customer saved a text message from its cellphone and it includes a link to a webpage with a receipt, a system is supposed to open the link and proceed html)
+Data storage model free cloud, and if it is not possible - local free database.

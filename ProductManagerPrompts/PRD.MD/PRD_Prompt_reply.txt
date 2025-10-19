@@ -1,0 +1,146 @@
+Step 1 Validation & Refinement
+Your problem statement is clear. I'll refine it and identify gaps that need decisions before dev handoff.
+Refined Problem Statement
+Current State: Small businesses and freelancers manually reconcile bank transaction CSVs against physical/digital receipts stored in local folders. This is time-consuming and error-prone during audit preparation.
+Target State: Automated matching system where each transaction line in a CSV links to its source document (invoice, receipt, contract) using OCR + LLM extraction.
+User Workflow:
+
+Download transaction CSV from bank portal (manual)
+Collect documents in local folder
+Upload both to Recon-AI
+Review auto-matched pairs
+Export reconciliation report for auditor
+
+
+Critical Questions for PRD Completion
+1. Geography & Compliance
+You mentioned Israel and USA. Which is primary for MVP?
+Israel considerations:
+
+Privacy Protection Law 1981 (amended 2011)
+Hebrew OCR requirements if documents are in Hebrew
+Shekel (ILS) currency formatting
+
+USA considerations:
+
+State-level privacy laws (CCPA if California users)
+USD formatting
+English-only OCR acceptable?
+
+Decision needed: Primary market for MVP?
+
+2. Success Metric Clarification
+"85% document recognition" needs precision:
+Option A: 85% of uploaded documents are successfully parsed (OCR extracts text)
+Option B: 85% of parsed documents have all required fields extracted (vendor, amount, date)
+Option C: 85% of transactions find an automatic match
+My recommendation: Define all three separately:
+
+Document parsing rate: 90% (OCR technical success)
+Field extraction rate: 85% (LLM extracts vendor/amount/date)
+Auto-match rate: 70% (realistic for fuzzy matching)
+
+Decision needed: Confirm these thresholds or provide your own.
+
+3. Matching Logic Specification
+For dev team to build matching engine, specify:
+Exact match rules:
+
+Amount must match exactly? (±0.01 tolerance?)
+Date must match exactly? (±3 days tolerance?)
+Currency must match?
+
+Fuzzy match rules:
+
+Vendor name similarity threshold? (e.g., "Amazon.com" vs "AMAZON WEB SERVICES")
+What if one transaction matches multiple receipts?
+What if one receipt covers multiple transactions (split billing)?
+
+Decision needed: Provide matching criteria as bullet list.
+
+4. Document Types & Languages
+Which file formats must be supported?
+Confirmed in scope:
+
+PDF
+JPG/PNG images
+CSV (transaction file)
+
+Need decision:
+
+Microsoft Word (.docx)?
+Excel spreadsheets (.xlsx)?
+Scanned multi-page PDFs?
+Hebrew text in documents?
+Arabic numerals only or also Hebrew numerals?
+
+
+5. Data Privacy & Retention
+Even without regulatory integration, you need policies:
+Questions:
+
+Does data stay on user's local machine only? (No cloud upload?)
+If cloud-based, where is data stored? (AWS region, Azure Israel?)
+How long is data retained? (Session only? 30 days?)
+Is PII encrypted at rest?
+Who owns the data - user or your bank?
+
+Israel requirement: If storing Israeli citizen data, may need Data Protection Officer if processing scale is large.
+USA requirement: If California users, need clear privacy policy and opt-out mechanism.
+Decision needed: Local-only or cloud-based architecture?
+
+Recommended PRD Structure
+Based on your input, here's what PRD.md should contain:
+markdown# PRD: Recon-AI MVP
+
+## 1. Problem Statement
+[Your text above, refined]
+
+## 2. User Persona
+**Primary:** Freelance accountant serving 5-20 small business clients
+- Age: 30-55
+- Tech comfort: Medium (uses Excel, bank portals, email)
+- Pain point: Spends 4-8 hours per client reconciling monthly statements
+- Success: Reduces reconciliation time to under 1 hour
+
+## 3. User Stories
+- As an accountant, I want to upload a CSV and see all transactions listed, so I can verify data loaded correctly
+- As an accountant, I want to upload receipts in bulk, so I don't upload one by one
+- As an accountant, I want to see confidence scores on matches, so I know which to manually review
+- As an accountant, I want to export a PDF report, so I can submit to auditor
+
+## 4. Success Metrics (MVP)
+- 90% document parsing success rate
+- 85% field extraction accuracy
+- 70% auto-match rate
+- <30 minutes to process 100 transactions + 100 documents
+
+## 5. Functional Requirements
+[Detailed list - we'll build this next]
+
+## 6. Non-Functional Requirements
+- Mobile web accessible (responsive design, 375px min width)
+- Works offline after initial load (PWA optional)
+- Supports 500MB total upload per session
+- Process 100 transactions in <2 minutes
+
+## 7. Regulatory & Compliance
+[Based on your decisions above]
+
+## 8. Out of Scope (MVP)
+- Bank API integration
+- Credit card processor API
+- Email attachment auto-import
+- Multi-user collaboration
+- Real-time sync
+
+Your Next Action
+Provide decisions on:
+
+Primary geography (Israel or USA)
+Success metric definitions (parsing vs extraction vs matching)
+Matching tolerance rules (amount ±X, date ±Y days)
+Supported file formats beyond PDF/JPG/CSV
+Data storage model (local-only or cloud)
+
+Once you answer these, I'll generate the complete PRD.md artifact with functional requirements table ready for dev handoff.

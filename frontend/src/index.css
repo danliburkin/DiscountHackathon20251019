@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  direction: rtl;
+  font-family: 'Rubik', sans-serif;
+}
+
+body {
+  @apply bg-gray-50 text-text-dark;
+}
+
+/* Primary Button */
+.btn-primary {
+  @apply bg-primary hover:bg-primary-hover text-white font-medium py-3 px-8 rounded transition-colors disabled:bg-border-gray disabled:text-text-light disabled:cursor-not-allowed;
+}
+
+/* Secondary Button */
+.btn-secondary {
+  @apply bg-white hover:bg-primary-light text-primary border-2 border-primary font-medium py-3 px-8 rounded transition-colors;
+}
+
+.spinner {
+  width: 1em;
+  height: 1em;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.alert {
+  @apply rounded-lg p-4 mb-4;
+}
+
+.alert-error {
+  @apply bg-red-50 border border-red-200 text-error;
+}
+
+/* Input Field */
+.input-field {
+  @apply font-sans text-base py-3 px-4 border border-border-gray rounded bg-white transition-colors focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary focus:ring-opacity-20 disabled:bg-bg-light disabled:text-text-light;
+}
+
+/* Card */
+.card {
+  @apply bg-white border border-border-gray rounded-lg p-6 shadow-sm;
+}
+
+/* File Upload Area */
+.file-upload-area {
+  @apply border-2 border-dashed border-border-gray rounded-lg p-12 text-center cursor-pointer transition-all hover:border-primary hover:bg-primary-light;
+}
+
+.file-upload-area.drag-active {
+  @apply border-primary bg-primary-light;
+}
+
+/* Table Styles */
+.table {
+  @apply w-full border-collapse;
+}
+
+.table th {
+  @apply bg-bg-light py-3 px-4 text-right font-medium text-text-dark border-b-2 border-border-gray;
+}
+
+.table td {
+  @apply py-3 px-4 text-right border-b border-border-gray;
+}
+
+.table tr:hover {
+  @apply bg-bg-light;
+}
+
+/* Amount Colors */
+.amount-debit {
+  @apply text-error font-medium;
+}
+
+.amount-credit {
+  @apply text-success font-medium;
+}
+
+/* Progress Indicator */
+.progress-step {
+  @apply flex items-center;
+}
+
+.progress-circle {
+  @apply w-10 h-10 rounded-full flex items-center justify-center font-medium text-sm;
+}
+
+.progress-circle.completed {
+  @apply bg-primary text-white;
+}
+
+.progress-circle.active {
+  @apply bg-primary text-white ring-4 ring-primary ring-opacity-30;
+}
+
+.progress-circle.pending {
+  @apply bg-border-gray text-text-light;
+}
+
+.progress-line {
+  @apply h-1 flex-1 mx-2;
+}
+
+.progress-line.completed {
+  @apply bg-primary;
+}
+
+.progress-line.pending {
+  @apply bg-border-gray;
+}
+
+/* Alert Messages */
+.alert {
+  @apply p-4 rounded-lg mb-4;
+}
+
+.alert-success {
+  @apply bg-green-50 border border-green-200 text-green-800;
+}
+
+.alert-error {
+  @apply bg-red-50 border border-red-200 text-red-800;
+}
+
+.alert-info {
+  @apply bg-blue-50 border border-blue-200 text-blue-800;
+}
+
+/* Loading Spinner */
+.spinner {
+  @apply inline-block w-6 h-6 border-4 border-border-gray border-t-primary rounded-full animate-spin;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .btn-primary,
+  .btn-secondary {
+    @apply w-full py-4;
+  }
+  
+  .file-upload-area {
+    @apply p-8;
+  }
+  
+  .table th,
+  .table td {
+    @apply py-2 px-2 text-sm;
+  }
+}
+

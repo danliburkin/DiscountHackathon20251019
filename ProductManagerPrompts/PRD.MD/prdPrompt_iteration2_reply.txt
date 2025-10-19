@@ -1,0 +1,214 @@
+Good, now I have clear decisions. Let me process these:
+
+Primary geography: Israel
+
+Need to consider Hebrew OCR
+Israel Privacy Protection Law
+ILS currency
+Date formats (DD/MM/YYYY typical in Israel)
+
+
+Success metrics:
+
+Parsing documents (OCR success)
+Matching to transactions
+Both need to be tracked
+
+
+Matching rules:
+
+Exact amount match (no tolerance)
+Date: transaction date must be within 14 days AFTER document date
+Must show unmatched documents (orphaned receipts)
+
+
+File formats:
+
+PDF, JPG, PNG, CSV, TXT, DOCX, HTML
+HTML is interesting - need to handle web scraping/rendering
+This adds complexity
+
+
+Data storage:
+
+Preference: Free cloud (suggests SQLite + file storage on free tier)
+Fallback: Local database
+This means web-based with backend storage
+
+
+
+Now I need to create a complete PRD that's ready for dev handoff. The user is a PM who codes, so they want professional, concise output.
+Key things to include:
+
+Clear functional requirements
+Technical constraints
+Hebrew language consideration
+Security requirements for Israel
+The 3-step flow they mentioned earlier
+File format handling complexity
+Unmatched document display requirement
+
+I should also note the HTML scraping complexity as a risk/challenge.PRD.md - Complete Draft
+Based on your decisions, here's the production-ready PRD for dev handoff:
+
+Product Requirements Document: Recon-AI MVP
+Version: 1.0
+Target Market: Israel (Hebrew + English support)
+Timeline: 3 iterations, ~5 hours total development
+Architecture: Cloud-based SPA (free tier: Vercel/Netlify + Supabase or SQLite on Railway)
+
+1. Problem Statement
+Small businesses and freelance accountants in Israel manually reconcile bank transaction CSVs against receipts and invoices stored locally. This process takes 4-8 hours per client monthly and is error-prone. Recon-AI automates matching using OCR and LLM, reducing reconciliation time to under 30 minutes.
+Current workflow:
+
+Download CSV from bank portal (Leumi, Hapoalim, Discount, Mizrahi, etc.)
+Search through folders/emails for matching receipts
+Manually pair each transaction with supporting document
+Flag unmatched items for investigation
+
+Recon-AI workflow:
+
+Upload transaction CSV
+Upload document folder (receipts, invoices, contracts)
+Review auto-matched pairs + investigate unmatched documents
+Export reconciliation report
+
+
+2. User Persona
+Primary User: Freelance Accountant (רואה חשבון עצמאי)
+
+Demographics: Age 30-55, medium-high tech literacy
+Clients: 5-20 small businesses (sole proprietors, partnerships, limited companies)
+Tools Used: Excel, bank portals, WhatsApp Business, email
+Pain Point: Spends 4-8 hours per client reconciling monthly statements before audit/tax filing
+Language: Hebrew native, English proficient for software
+Success Metric: Reduces reconciliation from 4 hours to 30 minutes
+
+
+3. Success Metrics (MVP)
+MetricTargetMeasurementDocument parsing rate85%(Successfully parsed docs / Total uploaded) × 100Field extraction accuracy85%(Docs with vendor+amount+date / Parsed docs) × 100Auto-match rate60%(Auto-matched transactions / Total transactions) × 100Unmatched document visibility100%All orphaned receipts displayed in UIProcessing time<2 minFor 100 transactions + 100 documents
+
+4. Functional Requirements
+4.1 Step 1: Transaction Upload
+IDRequirementPriorityNotesF1.1Accept CSV file upload (max 10MB)P0Support Hebrew column headersF1.2Parse CSV with auto-detection of delimiter (, ; \t)P0F1.3Column mapping UI if headers don't match expectedP1Expected: Date, Description, Amount, BalanceF1.4Display transaction table with sortable columnsP0Show row count, total debits, total creditsF1.5Validate date format (DD/MM/YYYY or YYYY-MM-DD)P0Israel uses DD/MM/YYYYF1.6Support ILS (₪) and USD ($) currency symbolsP0Strip symbols, parse as decimalF1.7Show parsing errors with line numbersP1"Row 23: Invalid date format"
+Sample CSV format:
+תאריך,תיאור,סכום,יתרה
+01/09/2024,משרד החשמל,-450.00,12500.50
+05/09/2024,הפקדה,5000.00,17500.50
+
+4.2 Step 2: Document Upload & Extraction
+IDRequirementPriorityNotesF2.1Accept multi-file upload (PDF, JPG, PNG, DOCX, TXT, HTML)P0Max 50MB per file, 200MB totalF2.2OCR extraction for images and PDFsP0Google Vision API (Hebrew + English)F2.3Text extraction from DOCX using library (mammoth.js)P0F2.4HTML link detection in TXT filesP1Regex: https?://[^\s]+F2.5Fetch and parse HTML content from detected linksP1Puppeteer or Playwright for renderingF2.6LLM extraction of structured fieldsP0Send OCR text to Claude APIF2.7Extract: vendor name, amount, date, description, document typeP0Return as JSONF2.8Display extraction results in table with confidence scoresP0Green (>80%), Yellow (50-80%), Red (<50%)F2.9Allow manual edit of extracted fieldsP1Click-to-edit inlineF2.10Support Hebrew text in all document typesP0RTL display, UTF-8 encoding
+LLM Prompt Template:
+Extract the following fields from this receipt/invoice text. Respond ONLY with valid JSON.
+
+Text:
+{ocr_text}
+
+Required JSON format:
+{
+  "vendor": "string (company/merchant name)",
+  "amount": number (total amount paid),
+  "currency": "string (ILS or USD)",
+  "date": "string (DD/MM/YYYY format)",
+  "description": "string (brief summary)",
+  "document_type": "string (receipt|invoice|contract|other)",
+  "confidence": number (0-100, your confidence in extraction)
+}
+
+If a field cannot be determined, use null. For Hebrew text, transliterate vendor name to English if possible.
+
+4.3 Step 3: Matching & Review
+IDRequirementPriorityNotesF3.1Auto-match: exact amount + date within 14 days after documentP0Transaction date ≥ Document date AND ≤ Document date + 14 daysF3.2Display matched pairs grouped by confidenceP0High (exact match), Low (fuzzy)F3.3Fuzzy matching on vendor name similarityP1Use Levenshtein distance or LLM semantic similarityF3.4Display unmatched documents separatelyP0"Orphaned Receipts" section with countF3.5Display unmatched transactions separatelyP0"Unreconciled Transactions" sectionF3.6Allow manual linking of transaction to documentP1Drag-and-drop or click-to-linkF3.7Export reconciliation report as PDFP1Include matched pairs, unmatched items, summary statsF3.8Export as Excel (XLSX) with separate sheetsP1Matched, Unmatched Transactions, Unmatched Documents
+Matching Algorithm Pseudocode:
+pythonfor each transaction:
+    for each document:
+        if abs(transaction.amount - document.amount) < 0.01:  # Exact match
+            if transaction.date >= document.date:
+                if transaction.date <= document.date + timedelta(days=14):
+                    confidence = 100
+                    if vendor_similarity(transaction.description, document.vendor) > 0.7:
+                        confidence = 100
+                    else:
+                        confidence = 80
+                    add_match(transaction, document, confidence)
+
+5. Non-Functional Requirements
+IDRequirementTargetNF1Mobile web responsive (min 375px width)P0NF2Hebrew RTL support with proper text alignmentP0NF3Processing time for 100 transactions + 100 docs<2 minutesNF4Support modern browsers (Chrome, Firefox, Safari, Edge)Last 2 versionsNF5Session-based data storage (no multi-user auth for MVP)P0NF6Data encryption at rest (if cloud storage)P0NF7TLS/HTTPS for data in transitP0
+
+6. Regulatory & Compliance (Israel)
+Privacy Protection Law 1981 (amended 2011):
+
+User must consent to data processing (cookie banner + terms)
+Right to access/delete their data (add "Delete Session" button)
+Data must be stored securely (encryption at rest)
+No cross-border transfer without consent (use EU/Israel cloud regions)
+
+Financial Data Handling:
+
+No storage of bank login credentials
+Transaction data is user-uploaded (not API-fetched), reducing liability
+Documents may contain PII (ID numbers, addresses) - must encrypt
+
+Compliance Checklist (MVP):
+
+ Privacy policy page (Hebrew + English)
+ Session data deletion after 7 days of inactivity
+ Database encryption enabled (if PostgreSQL/Supabase)
+ No API keys or secrets exposed in frontend code
+ HTTPS enforced (free via Vercel/Netlify)
+
+
+7. Technical Constraints
+Cloud Storage (Free Tier Options):
+
+Option A: Supabase (PostgreSQL + file storage, 500MB free)
+Option B: Railway (PostgreSQL, 500MB RAM, $5/month after trial)
+Option C: Vercel (hosting) + SQLite (local file-based DB, deployed with app)
+
+Recommendation: Supabase (easiest for MVP, includes auth if needed later)
+OCR Service:
+
+Google Vision API (1,000 requests/month free, supports Hebrew)
+Fallback: Tesseract.js (free, lower accuracy for Hebrew)
+
+LLM Service:
+
+Claude API (Anthropic, Sonnet 4 recommended)
+Fallback: OpenAI GPT-4o
+Cost: ~$0.01-0.05 per document processed
+
+HTML Scraping:
+
+Puppeteer (headless Chrome) - requires server with sufficient RAM
+Risk: Complex to deploy on free tier, may need manual HTML paste as fallback for MVP
+
+
+8. Out of Scope (MVP)
+
+❌ Bank API integration (Leumi, Hapoalim, etc.)
+❌ Credit card processor API (Max, Isracard)
+❌ Email attachment auto-import (Gmail, Outlook)
+❌ Multi-user accounts with authentication
+❌ Real-time collaboration
+❌ Mobile native apps (iOS/Android)
+❌ Automatic categorization of expenses (accounting codes)
+❌ Integration with accounting software (Priority, QuickBooks)
+
+
+9. Risk & Mitigation
+RiskImpactMitigationHebrew OCR accuracy <85%HighUse Google Vision (better than Tesseract), add manual correction UIHTML scraping fails on free tierMediumShow link + instructions to user: "Copy-paste receipt text manually"LLM extraction errorsMediumShow confidence scores, allow manual edit of fieldsFile upload size limits on free tierLowCompress images client-side before upload (max 2MB per image)Free cloud tier expiresLowDocument SQLite fallback setup in README
+
+Next Steps
+You (PM) create:
+
+✅ PRD.md (this document)
+⏳ UI_SPEC.md (wireframes for 3 steps)
+⏳ TECH_BRIEF.md (stack decisions, API specs)
+⏳ Sample data files (transactions.csv, 3 sample receipts)
+
+Dev team receives:
+
+Complete PRD with acceptance criteria
+Visual mockups showing expected UI
+Technical architecture decisions
+Sample data to test against

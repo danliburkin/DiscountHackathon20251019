@@ -1,0 +1,7 @@
+Ready to proceed to UI_SPEC.md using the CSS, colors, fonts and design from https://www.discountbank.co.il/private/general-information/personal-service/
+
+if you cannot extract css from this link, please take as a basis this: https://www.discountbank.co.il/media/cmrjl4ps/logo_hatufim_229x30_02.png
+or from this file https://www.discountbank.co.il/media/pg1jqzzq/amlot_firsthalf_2025.pdf
+
+color for every button is supposed to be 
+#018c52; the font is supposed to be font-family: "rubik-reg", sans-serif;

@@ -1,0 +1,14 @@
+URL:
+https://cbpchnqwblajlegkucbe.supabase.co
+
+API KEY:
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNicGNobnF3YmxhamxlZ2t1Y2JlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTk5MjY4NzcsImV4cCI6MjA3NTUwMjg3N30.vAQ34oRot1R5e5CtJNcO4d0oO9GdBe1l-s7O9r39BqE
+
+DART:
+
+import { createClient } from '@supabase/supabase-js'
+
+const supabaseUrl = 'https://cbpchnqwblajlegkucbe.supabase.co'
+const supabaseKey = process.env.SUPABASE_KEY
+const supabase = createClient(supabaseUrl, supabaseKey)
+

@@ -1,0 +1,32 @@
+# ============================================================
+# Recon-AI Backend Environment Configuration
+# ============================================================
+#
+# Copy this file to .env and fill in your actual credentials
+#
+# Get Supabase credentials:
+# 1. Go to https://app.supabase.com
+# 2. Select your project
+# 3. Go to Settings → API
+# 4. Copy the URL and anon/public key
+#
+# ============================================================
+
+# Supabase Configuration
+SUPABASE_URL=https://your-project-id.supabase.co
+SUPABASE_KEY=your-supabase-anon-public-key-here
+
+# Google Gemini API (for OCR and LLM extraction)
+# Get your API key from: https://makersuite.google.com/app/apikey
+GEMINI_API_KEY=your-gemini-api-key-here
+
+# CORS Settings (comma-separated origins)
+ALLOWED_ORIGINS=http://localhost:5173,http://localhost:3000
+
+# Server Configuration
+PORT=8000
+
+# ============================================================
+# SAVE THIS FILE AS: .env (in the backend/ directory)
+# ============================================================
+
