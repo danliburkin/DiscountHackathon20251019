@@ -9,7 +9,7 @@ import os
 from dotenv import load_dotenv
 
 # Import routers
-from routers import sessions, transactions, documents, matching
+from routers import sessions, transactions, documents, matching, insights
 
 # Load environment variables
 load_dotenv()
@@ -39,6 +39,7 @@ app.include_router(sessions.router)
 app.include_router(transactions.router)
 app.include_router(documents.router)
 app.include_router(matching.router)
+app.include_router(insights.router)
 
 
 @app.get("/")

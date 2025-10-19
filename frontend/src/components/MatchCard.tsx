@@ -79,7 +79,7 @@ export function MatchCard({ match, onUnmatch }: MatchCardProps) {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Transaction Side */}
         <div className="bg-blue-50 rounded-lg p-4">
-          <p className="text-xs font-medium text-info mb-2">תנועה בנק (Transaction)</p>
+          <p className="text-xs font-medium text-info mb-2">תנועה בנק</p>
           <div className="space-y-2">
             <div>
               <p className="text-xs text-text-light">תאריך</p>
@@ -106,7 +106,7 @@ export function MatchCard({ match, onUnmatch }: MatchCardProps) {
 
         {/* Document Side */}
         <div className="bg-green-50 rounded-lg p-4">
-          <p className="text-xs font-medium text-success mb-2">מסמך (Document)</p>
+          <p className="text-xs font-medium text-success mb-2">מסמך</p>
           <div className="space-y-2">
             <div>
               <p className="text-xs text-text-light">ספק</p>

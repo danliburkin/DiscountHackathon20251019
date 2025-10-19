@@ -1,12 +1,13 @@
 interface ProgressIndicatorProps {
-  currentStep: number; // 1, 2, or 3
+  currentStep: number; // 1, 2, 3, or 4
 }
 
 export function ProgressIndicator({ currentStep }: ProgressIndicatorProps) {
   const steps = [
-    { number: 1, label: 'העלאת תנועות', labelEn: 'Upload Transactions' },
-    { number: 2, label: 'העלאת מסמכים', labelEn: 'Upload Documents' },
-    { number: 3, label: 'התאמות', labelEn: 'Matching' },
+    { number: 1, label: 'העלאת תנועות', labelEn: 'העלה עסקאות בנק' },
+    { number: 2, label: 'העלאת מסמכים', labelEn: 'העלה קבלות ומסמכים' },
+    { number: 3, label: 'התאמות', labelEn: 'התאמה אוטומטית' },
+    { number: 4, label: 'תובנות בנקאיות', labelEn: 'המלצות AI' },
   ];
 
   const getStepStatus = (stepNumber: number): 'completed' | 'active' | 'pending' => {

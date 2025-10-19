@@ -12,13 +12,18 @@ load_dotenv()
 SUPABASE_URL = os.getenv("SUPABASE_URL")
 SUPABASE_KEY = os.getenv("SUPABASE_KEY")
 
-if not SUPABASE_URL or not SUPABASE_KEY:
-    raise ValueError(
-        "Missing Supabase credentials. Please set SUPABASE_URL and SUPABASE_KEY in .env file"
-    )
+# Create Supabase client with fallback for testing
+supabase: Client = None
 
-# Create Supabase client
-supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
+if SUPABASE_URL and SUPABASE_KEY:
+    try:
+        supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
+    except Exception as e:
+        print(f"Warning: Could not connect to Supabase: {e}")
+        print("Running in test mode without database connection")
+        supabase = None
+else:
+    print("Warning: Missing Supabase credentials. Running in test mode without database connection")
 
 
 def get_supabase_client() -> Client:

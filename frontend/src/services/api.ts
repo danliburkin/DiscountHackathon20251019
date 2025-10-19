@@ -260,3 +260,105 @@ export const getMatches = async (sessionId: string): Promise<{ matches: Match[] 
   return response.json();
 };
 
+// Banking Insights Operations
+export interface InsightsResponse {
+  executive_summary: string;
+  cash_flow_analysis: {
+    monthly_revenue: number[];
+    monthly_expenses: number[];
+    cash_flow_gaps: Array<{
+      month: string;
+      gap_amount: number;
+      severity: string;
+    }>;
+    growth_rate: number;
+    average_monthly_revenue: number;
+    average_monthly_expenses: number;
+    months_analyzed: number;
+  };
+  spending_analysis: {
+    total_spending: number;
+    categories: {
+      [key: string]: {
+        total: number;
+        percentage: number;
+        count: number;
+        average: number;
+      };
+    };
+    largest_category: string;
+    international_percentage: number;
+  };
+  financial_ratios: {
+    working_capital_ratio: number;
+    revenue_volatility: number;
+    growth_rate: number;
+    expense_to_revenue_ratio: number;
+  };
+  recommendations: Array<{
+    product: {
+      name_en: string;
+      name_he: string;
+      description_en: string;
+      description_he: string;
+      use_case: string;
+      [key: string]: any;
+    };
+    priority: string;
+    reasoning: string;
+    recommended_amount: number;
+    expected_benefit: string;
+    regulatory_notes: string;
+  }>;
+  risk_assessment: {
+    risk_rating: string;
+    credit_score_equivalent: number;
+    key_strengths: string[];
+    key_concerns: string[];
+    recommended_credit_limit: number;
+    collateral_recommendation: string;
+    monitoring_frequency: string;
+  };
+}
+
+export const generateInsights = async (sessionId: string): Promise<InsightsResponse> => {
+  const response = await fetch(
+    `${API_BASE_URL}/api/v1/sessions/${sessionId}/insights/generate`,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    }
+  );
+
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({ detail: 'Failed to generate insights' }));
+    throw new Error(error.detail || 'Failed to generate insights');
+  }
+
+  return response.json();
+};
+
+export const downloadInsightsReport = async (sessionId: string): Promise<void> => {
+  const response = await fetch(
+    `${API_BASE_URL}/api/v1/sessions/${sessionId}/insights/report`
+  );
+
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({ detail: 'Failed to download report' }));
+    throw new Error(error.detail || 'Failed to download report');
+  }
+
+  // Create download link
+  const blob = await response.blob();
+  const url = window.URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.setAttribute('download', `banking_insights_${sessionId.substring(0, 8)}.pdf`);
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.URL.revokeObjectURL(url);
+};
+

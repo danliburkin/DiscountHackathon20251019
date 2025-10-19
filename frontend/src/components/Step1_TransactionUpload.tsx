@@ -64,7 +64,7 @@ export function Step1_TransactionUpload({ sessionId, onNext }: Step1Props) {
           העלאת קובץ תנועות בנק
         </h1>
         <p className="text-text-medium">
-          Upload Bank Transactions CSV File
+          העלה קובץ CSV של עסקאות בנקאיות
         </p>
       </div>
 
@@ -80,7 +80,6 @@ export function Step1_TransactionUpload({ sessionId, onNext }: Step1Props) {
             <div className="mt-6 text-center">
               <div className="spinner mx-auto mb-2"></div>
               <p className="text-text-medium">מעלה ומעבד קובץ...</p>
-              <p className="text-sm text-text-light">(Uploading and processing file...)</p>
             </div>
           )}
         </div>
@@ -101,14 +100,11 @@ export function Step1_TransactionUpload({ sessionId, onNext }: Step1Props) {
             <p className="font-medium">
               ✓ הקובץ הועלה בהצלחה - {summary.count} תנועות זוהו
             </p>
-            <p className="text-sm">
-              (File uploaded successfully - {summary.count} transactions detected)
-            </p>
           </div>
 
           <div className="card mb-6">
             <h2 className="text-xl font-bold text-text-dark mb-4">
-              סיכום (Summary)
+              סיכום
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="bg-bg-light rounded-lg p-4">
@@ -116,21 +112,18 @@ export function Step1_TransactionUpload({ sessionId, onNext }: Step1Props) {
                 <p className="text-2xl font-bold text-success">
                   ₪{formatAmount(summary.credits)}
                 </p>
-                <p className="text-xs text-text-light">Total Credits</p>
               </div>
               <div className="bg-bg-light rounded-lg p-4">
                 <p className="text-sm text-text-medium mb-1">סך הוצאות</p>
                 <p className="text-2xl font-bold text-error">
                   ₪{formatAmount(summary.debits)}
                 </p>
-                <p className="text-xs text-text-light">Total Debits</p>
               </div>
               <div className="bg-bg-light rounded-lg p-4">
                 <p className="text-sm text-text-medium mb-1">תקופה</p>
                 <p className="text-lg font-bold text-text-dark">
                   {formatDate(summary.dateRange.start)} - {formatDate(summary.dateRange.end)}
                 </p>
-                <p className="text-xs text-text-light">Date Range</p>
               </div>
             </div>
           </div>
@@ -154,14 +147,12 @@ export function Step1_TransactionUpload({ sessionId, onNext }: Step1Props) {
               className="btn-secondary"
             >
               ← חזור להעלאה מחדש
-              <span className="text-sm mr-2">(Upload Another)</span>
             </button>
             <button
               onClick={onNext}
               className="btn-primary"
             >
               הבא: העלאת מסמכים →
-              <span className="text-sm mr-2">(Next: Upload Documents)</span>
             </button>
           </div>
         </>

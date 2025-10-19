@@ -82,7 +82,7 @@ export function Step2_DocumentUpload({ sessionId, onNext, onBack }: Step2Props) 
           העלאת מסמכים (קבלות, חשבוניות)
         </h1>
         <p className="text-text-medium">
-          Upload Documents (Receipts, Invoices)
+          העלה קבלות, חשבוניות ומסמכים נוספים
         </p>
       </div>
 
@@ -110,9 +110,6 @@ export function Step2_DocumentUpload({ sessionId, onNext, onBack }: Step2Props) 
                 <p className="text-lg mb-2 font-medium text-text-dark">
                   גרור קבצים לכאן או לחץ לבחירה
                 </p>
-                <p className="text-sm text-text-medium">
-                  (Drag files here or click to select)
-                </p>
                 <p className="text-sm text-text-light mt-2">
                   אפשר להעלות מספר קבצים בבת אחת
                 </p>
@@ -131,7 +128,6 @@ export function Step2_DocumentUpload({ sessionId, onNext, onBack }: Step2Props) 
           <div className="mt-6 text-center">
             <div className="spinner mx-auto mb-2"></div>
             <p className="text-text-medium">מעלה קבצים...</p>
-            <p className="text-sm text-text-light">(Uploading files...)</p>
           </div>
         )}
 
@@ -168,23 +164,20 @@ export function Step2_DocumentUpload({ sessionId, onNext, onBack }: Step2Props) 
       {documents.length > 0 && (
         <div className="card mb-6">
           <h2 className="text-xl font-bold text-text-dark mb-4">
-            סיכום (Summary)
+            סיכום
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="bg-bg-light rounded-lg p-4">
               <p className="text-sm text-text-medium mb-1">סך מסמכים</p>
               <p className="text-2xl font-bold text-text-dark">{documents.length}</p>
-              <p className="text-xs text-text-light">Total Documents</p>
             </div>
             <div className="bg-bg-light rounded-lg p-4">
               <p className="text-sm text-text-medium mb-1">מעובדים</p>
               <p className="text-2xl font-bold text-success">{completedDocs}</p>
-              <p className="text-xs text-text-light">Processed</p>
             </div>
             <div className="bg-bg-light rounded-lg p-4">
               <p className="text-sm text-text-medium mb-1">בעיבוד</p>
               <p className="text-2xl font-bold text-info">{processingDocs}</p>
-              <p className="text-xs text-text-light">Processing</p>
             </div>
           </div>
         </div>
@@ -209,7 +202,6 @@ export function Step2_DocumentUpload({ sessionId, onNext, onBack }: Step2Props) 
           className="btn-secondary"
         >
           ← חזור לתנועות
-          <span className="text-sm mr-2">(Back to Transactions)</span>
         </button>
         <button
           onClick={onNext}
@@ -217,7 +209,6 @@ export function Step2_DocumentUpload({ sessionId, onNext, onBack }: Step2Props) 
           disabled={documents.length === 0 || processingDocs > 0}
         >
           הבא: התאמות →
-          <span className="text-sm mr-2">(Next: Matching)</span>
         </button>
       </div>
     </div>

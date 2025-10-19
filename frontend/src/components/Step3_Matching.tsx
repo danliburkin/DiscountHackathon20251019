@@ -5,10 +5,11 @@ import { runMatching, unmatch, type MatchingResponse, type Match } from '../serv
 interface Step3Props {
   sessionId: string;
   onBack: () => void;
+  onNext?: () => void;
   onExport?: () => void;
 }
 
-export function Step3_Matching({ sessionId, onBack, onExport }: Step3Props) {
+export function Step3_Matching({ sessionId, onBack, onNext, onExport }: Step3Props) {
   const [matchingResult, setMatchingResult] = useState<MatchingResponse | null>(null);
   const [isMatching, setIsMatching] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -108,7 +109,6 @@ export function Step3_Matching({ sessionId, onBack, onExport }: Step3Props) {
             ) : (
               <>
                 🔍 הרץ התאמה אוטומטית
-                <span className="text-sm mr-2">(Run Automatic Matching)</span>
               </>
             )}
           </button>
@@ -129,7 +129,7 @@ export function Step3_Matching({ sessionId, onBack, onExport }: Step3Props) {
           {/* Summary Cards */}
           <div className="card mb-6">
             <h2 className="text-xl font-bold text-text-dark mb-4">
-              סיכום התאמות (Matching Summary)
+              סיכום התאמות
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <div className="bg-bg-light rounded-lg p-4 text-center">
@@ -266,7 +266,7 @@ export function Step3_Matching({ sessionId, onBack, onExport }: Step3Props) {
           {(matchingResult.unmatched_transactions.length > 0 || matchingResult.orphaned_documents.length > 0) && (
             <div className="card mb-6">
               <h3 className="text-lg font-bold text-text-dark mb-4">
-                פריטים לא מותאמים (Unmatched Items)
+                פריטים לא מותאמים
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Unmatched Transactions */}
@@ -319,17 +319,17 @@ export function Step3_Matching({ sessionId, onBack, onExport }: Step3Props) {
           className="btn-secondary"
         >
           ← חזור למסמכים
-          <span className="text-sm mr-2">(Back to Documents)</span>
         </button>
-        {matchingResult && matchingResult.matches.length > 0 && (
-          <button
-            onClick={onExport}
-            className="btn-primary"
-          >
-            📊 ייצא דוח →
-            <span className="text-sm mr-2">(Export Report)</span>
-          </button>
-        )}
+        <div className="flex gap-4">
+          {matchingResult && matchingResult.matches.length > 0 && onNext && (
+            <button
+              onClick={onNext}
+              className="btn-primary"
+            >
+              הבא: תובנות בנקאיות →
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );
